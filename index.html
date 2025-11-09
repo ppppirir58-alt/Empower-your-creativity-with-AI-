@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Tools for Freelancers & Creators</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      direction: ltr;
+      text-align: left;
+      background-color: #f4f7fb;
+      color: #1f2937;
+    }
+    .rtl { direction: rtl; text-align: right; }
+    header, footer {
+      background-color: #111827;
+      color: #ffffff;
+      padding: 25px;
+      text-align: center;
+    }
+    header h1 { margin-bottom: 10px; font-size: 28px; color: #60a5fa; }
+    .container { max-width: 1000px; margin: auto; padding: 20px; }
+    .tool {
+      background: linear-gradient(180deg, #ffffff 0%, #ebf2ff 100%);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tool:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+    h2 { color: #1d4ed8; margin-top: 0; }
+    h4 { color: #334155; }
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      margin-top: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #2563eb;
+      color: white;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+    .btn:hover { background-color: #3b82f6; }
+    #langBtn {
+      position: fixed; top: 20px; right: 20px; z-index: 100;
+    }
+    #printBtn {
+      position: fixed; top: 20px; left: 20px; z-index: 100; background-color: #16a34a;
+      color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer;
+    }
+    #printBtn:hover { background-color: #22c55e; }
+    .contact {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 30px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .contact a { color: #2563eb; text-decoration: none; font-weight: bold; }
+    .contact a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <button id="printBtn" onclick="window.print()">🖨️ Print</button>
+  <button id="langBtn" onclick="toggleLanguage()">🌐 العربية</button>
+  <header>
+    <h1 id="title">AI Tools Empowering Freelancers & Creators Worldwide</h1>
+    <p id="subtitle">Open doors to success with AI — wherever you work and whatever you create.</p>
+  </header>
+  <div class="container">
+    <div class="tool">
+      <h2 id="tool1-title">Mistral Medium 3</h2>
+      <p id="tool1-desc">A fast and powerful AI model for creating and analyzing text at a low cost.</p>
+      <a class="btn" id="tool1-view" href="https://mistral.ai" target="_blank" rel="noopener">View Tool</a>
+      <h4 id="tool1-how">How it works</h4>
+      <p id="tool1-how-text">Use Mistral Medium 3 via API to create content, analyze texts, or integrate AI features easily.</p>
+      <h4 id="tool1-who">Who is it for</h4>
+      <p id="tool1-who-text">Bloggers, marketers, freelancers, and developers looking for smart, fast solutions.</p>
+    </div>
+    <div class="tool">
+      <h2 id="tool2-title">Deep Research (OpenAI)</h2>
+      <p id="tool2-desc">An AI tool that conducts research and analyzes data in minutes.</p>
+      <a class="btn" id="tool2-view" href="https://openai.com" target="_blank" rel="noopener">View Tool</a>
+      <h4 id="tool2-how">How it works</h4>
+      <p id="tool2-how-text">Enter the research topic, and the tool will gather data, analyze it, and produce a detailed report with sources.</p>
+      <h4 id="tool2-who">Who is it for</h4>
+      <p id="tool2-who-text">Students, researchers, small businesses, and freelancers.</p>
+    </div>
+    <div class="tool">
+      <h2 id="tool3-title">Veo 3 (Google DeepMind)</h2>
+      <p id="tool3-desc">Convert text into professional videos with voice and music.</p>
+      <a class="btn" id="tool3-view" href="https://deepmind.google" target="_blank" rel="noopener">View Tool</a>
+      <h4 id="tool3-how">How it works</h4>
+      <p id="tool3-how-text">Write your idea, add images, and Veo 3 will create a complete video with sound and music.</p>
+      <h4 id="tool3-who">Who is it for</h4>
+      <p id="tool3-who-text">Content creators, teachers, and marketers.</p>
+    </div>
+    <div class="contact">
+      <h3 id="contact-title">Contact Me</h3>
+      <p id="contact-text">For inquiries or collaborations, email me at:
+        <a href="mailto:w62766513@gmail.com" id="email-link">w62766513@gmail.com</a>
+      </p>
+    </div>
+  </div>
+  <footer id="footer">© 2025 AI Tools Showcase. All rights reserved.</footer>
+  <script>
+    let isArabic = false;
+    function toggleLanguage() {
+      isArabic = !isArabic;
+      document.body.classList.toggle('rtl', isArabic);
+      const langBtn = document.getElementById('langBtn');
+      langBtn.textContent = isArabic ? '🌐 English' : '🌐 العربية';
+      if(isArabic) {
+        document.getElementById('title').textContent = 'أدوات الذكاء الاصطناعي التي تمكّن المستقلين والمبدعين حول العالم';
+        document.getElementById('subtitle').textContent = 'افتح أبواب النجاح مع الذكاء الاصطناعي — أينما تعمل ومهما تصنع.';
+        document.getElementById('tool1-desc').textContent = 'نموذج ذكاء اصطناعي قوي وسريع لإنشاء النصوص وتحليلها بتكلفة منخفضة.';
+        document.getElementById('tool1-view').textContent = 'عرض الأداة';
+        document.getElementById('tool1-how').textContent = 'كيف تعمل';
+        document.getElementById('tool1-how-text').textContent = 'استخدم Mistral Medium 3 عبر API لإنشاء المحتوى، تحليل النصوص، أو دمج ميزات الذكاء الاصطناعي بسهولة.';
+        document.getElementById('tool1-who').textContent = 'مخصصة لـ';
+        document.getElementById('tool1-who-text').textContent = 'المدونين، المسوقين، المستقلين، والمطورين الباحثين عن حلول ذكية وسريعة.';
+        document.getElementById('tool2-desc').textContent = 'أداة ذكاء اصطناعي تجري الأبحاث وتحلل البيانات في دقائق.';
+        document.getElementById('tool2-view').textContent = 'عرض الأداة';
+        document.getElementById('tool2-how').textContent = 'كيف تعمل';
+        document.getElementById('tool2-how-text').textContent = 'أدخل موضوع البحث، وستقوم الأداة بجمع البيانات وتحليلها وإنتاج تقرير مفصل بالمصادر.';
+        document.getElementById('tool2-who').textContent = 'مخصصة لـ';
+        document.getElementById('tool2-who-text').textContent = 'الطلاب، الباحثين، الشركات الصغيرة، والمستقلين.';
+        document.getElementById('tool3-desc').textContent = 'تحويل النصوص إلى فيديوهات احترافية بصوت وموسيقى.';
+        document.getElementById('tool3-view').textContent = 'عرض الأداة';
+        document.getElementById('tool3-how').textContent = 'كيف تعمل';
+        document.getElementById('tool3-how-text').textContent = 'اكتب فكرتك، أضف الصور، وسيقوم Veo 3 بإنشاء فيديو كامل مع الصوت والموسيقى.';
+        document.getElementById('tool3-who').textContent = 'مخصصة لـ';
+        document.getElementById('tool3-who-text').textContent = 'صناع المحتوى، المعلمين، والمسوقين.';
+        document.getElementById('footer').textContent = '© 2025 عرض أدوات الذكاء الاصطناعي. كل الحقوق محفوظة.';
+        document.getElementById('contact-title').textContent = 'تواصل معي';
+        document.getElementById('contact-text').innerHTML = 'للاستفسارات أو التعاون، راسلني على البريد الإلكتروني: <a href="mailto:w62766513@gmail.com" id="email-link">w62766513@gmail.com</a>';
+        document.getElementById('printBtn').textContent = '🖨️ طباعة الصفحة';
+      } else {
+        location.reload();
+      }
+    }
+  </script>
+</body>
+</html>
